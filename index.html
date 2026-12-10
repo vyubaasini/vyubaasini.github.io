@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yubaasini Visvanathan portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE clean, professional personal site with confident colour
+   IDEA a well-drawn swimlane flowchart, the artefact she makes every week
+   PICTURE one static swimlane in fine lines: stakeholder, BA and QA lanes, need to sign-off, a defect loop
+   COLOUR deep teal bands top and bottom, white body, one colour per lane: blue stakeholder, green BA, coral QA
+   TYPE Inter Tight 700 + Inter
+   LAYOUT name and summary across the top, full-width swimlane beneath; phone: lanes turn into columns flowing down */
+:root{color-scheme:light dark;--hb:light-dark(#0b4f4a,#0a2f2c);--c0:light-dark(#2563c9,#7fb0ff);--c1:light-dark(#11845b,#5fd3a4);--c2:light-dark(#d9482f,#ff8a73);--c3:light-dark(#b7791f,#f2c46b);--c4:light-dark(#6b4fc4,#b4a2ff);--t0:light-dark(#eaf2ff,#14213a);--t1:light-dark(#e6f6ee,#122c22);--t2:light-dark(#fff0eb,#341a14);--t3:light-dark(#fff6e3,#2f2512);--t4:light-dark(#f1edff,#211b38);--bg:light-dark(#ffffff,#111413);--ink:light-dark(#141716,#ecefed);--mut:light-dark(#5d6563,#a2aba8);--line:light-dark(#e3e7e5,#2a302e);--acc:light-dark(#0b6b5a,#6fd1b8);--soft:light-dark(#f5f7f6,#181c1b);--coral:light-dark(#d9482f,#ff8a73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;font-weight:700}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--hb);color:#fff;border-bottom:1px solid #ffffff22;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:"Inter Tight";font-weight:700;margin-right:auto;font-size:17px}
+nav a{text-decoration:none;font-size:15px;color:#bfe3dc;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.hero{background:var(--hb);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.role{font-size:clamp(18px,2vw,21px);color:#9fe6cf;margin:14px 0 0;font-weight:500}
+.sum{max-width:62ch;color:#d3e9e4;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.figs div{padding:12px 10px 0 0;border-top:3px solid var(--k)}.figs div:nth-child(1){--k:#7fb0ff}.figs div:nth-child(2){--k:#5fd3a4}.figs div:nth-child(3){--k:#ff8a73}
+.figs b{display:block;font:700 clamp(26px,3vw,34px)/1 "Inter Tight";color:#fff}
+.figs span{display:block;font-size:13px;line-height:1.4;margin-top:6px;color:#bfe3dc}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.hero .btn{background:transparent;color:#fff;border-color:#ffffff66}.hero .btn.p{background:#fff;color:#0b4f4a;border-color:#fff}.hero .btn:hover{border-color:#fff}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.fig{position:relative;height:370px;margin-top:40px;border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:0 10px 30px #00000033}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Inter,sans-serif}
+.cap{font-size:14px;color:#bfe3dc;margin:10px 0 0}
+.sec h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.lede{color:var(--mut);max-width:62ch;margin:0 0 28px}
+.tl{display:flex;height:28px;border-radius:8px;overflow:hidden;margin-bottom:8px;background:var(--soft)}
+.tl div{display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;border-right:2px solid var(--bg);background:color-mix(in srgb,var(--acc) var(--o),var(--bg))}
+.tl div:nth-child(1),.lg li:nth-child(1){--k:var(--c4)}.tl div:nth-child(2),.lg li:nth-child(2){--k:var(--c0)}.tl div:nth-child(3),.lg li:nth-child(3){--k:var(--c1)}.tl div:nth-child(4),.lg li:nth-child(4){--k:var(--c3)}.tl div:nth-child(5),.lg li:nth-child(5){--k:var(--c2)}
+.tl div{background:var(--k);padding:0}
+.lg{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px}
+.lg li{display:flex;align-items:center;gap:8px}.lg i{width:12px;height:12px;border-radius:3px;background:var(--k);flex:none}.lg span{color:var(--mut);white-space:nowrap}
+:root[data-theme=dark] .tl div{color:#111}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tl div{color:#111}}
+.yrs{position:relative;height:20px;font-size:13px;color:var(--mut);margin-bottom:16px}.yrs span{position:absolute;top:0;white-space:nowrap}.yrs span:first-child{left:0}
+.jobs{display:grid}
+.job{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 40px;padding:26px 0;border-top:1px solid var(--line)}
+.job h3{font-size:20px}
+.job .when{font-size:14px;color:var(--mut);margin-top:6px}
+.job .where{font-weight:500;margin-top:6px;font-size:15px}
+.job .tag{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--t2);color:var(--c2)}
+.job li::marker{color:var(--acc)}
+.job ul{margin:0;padding-left:18px;color:var(--ink)}
+.job li{margin:5px 0}
+.alt{background:var(--bg)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.sk{background:var(--t);border-radius:14px;padding:22px}.sk h3{font-size:17px;margin-bottom:12px;color:var(--c)}
+.sk:nth-child(5n+1){--t:var(--t0);--c:var(--c0)}.sk:nth-child(5n+2){--t:var(--t1);--c:var(--c1)}.sk:nth-child(5n+3){--t:var(--t2);--c:var(--c2)}.sk:nth-child(5n+4){--t:var(--t3);--c:var(--c3)}.sk:nth-child(5n){--t:var(--t4);--c:var(--c4)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:14px;padding:4px 10px;border-radius:6px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 25%,transparent)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.list b{font-weight:600}
+.list small{color:var(--mut);font-size:14px;white-space:nowrap;text-align:right}
+.list p{grid-column:1/-1;margin:0;color:var(--mut);font-size:15px}
+.edu .gpa{font-weight:700;color:var(--acc)}
+.extra{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:24px}
+.extra div{font-size:15px;color:var(--mut)}.extra b{display:block;color:var(--ink);font-family:"Inter Tight";font-size:16px}
+footer{background:var(--hb);color:#fff}
+footer h2{font-size:clamp(28px,4vw,44px);max-width:18ch}
+footer p{color:#d3e9e4;max-width:56ch}
+.contact{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font-size:16px;color:#bfe3dc}
+.contact span{color:#fff;font-weight:500}
+.fine{margin-top:36px;font-size:13px;color:#a9d3ca}
+footer .btn{background:transparent;color:#fff;border-color:#ffffff66}footer .btn.p{background:#fff;color:#0b4f4a;border-color:#fff}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.fig{height:600px}.tl div span{display:none}html{scroll-padding-top:104px}nav{gap:2px 16px}nav b{flex-basis:100%}nav a{font-size:14px}.yrs span:first-child{display:none}.lg{flex-direction:column;gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><b>Yubaasini V.</b><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#learning">Education</a><a class="k" href="#contact">Contact</a></nav>
+
+<header class="hero band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Yubaasini Visvanathan</h1>
+    <p class="role">Business Analyst and QA Analyst</p>
+    <p class="sum">I turn stakeholder needs into clear BRDs and FSDs, model them as swimlane flowcharts, entity-relationship tables and business rules, then prove them through functional, integration, regression, FAT, PAT and UAT testing on payment, loyalty and government statistics platforms.</p>
+    <div class="cta"><a class="btn p" href="#contact">Get in touch</a><a class="btn" href="https://www.linkedin.com/in/yubaasini">LinkedIn</a></div>
+   </div>
+   <div class="figs">
+    <div><b>2+ yrs</b><span>BA and QA experience</span></div>
+    <div><b>5</b><span>roles at Silverlake Group</span></div>
+    <div><b>3.80</b><span>CGPA, Computer Science</span></div>
+   </div>
+  </div>
+  <div class="fig" id="flow" role="img" aria-label="Swimlane flowchart of how I work: a stakeholder raises a need, I gather requirements and write the BRD and FSD, design and run tests, log and retest defects, and the stakeholder signs off in UAT."><svg id="fs"></svg></div>
+  <p class="cap">How a requirement moves through my hands, from the stakeholder's first ask to UAT sign-off. The dashed loop is where defects get caught and retested.</p>
+ </div>
+</header>
+
+<section class="band sec" id="work">
+ <div class="wrap">
+  <h2>Experience</h2>
+  <p class="lede">Every role so far has been at Silverlake Group, moving from testing into analysis and government delivery, and now back on FoneRewards handling change requests.</p>
+  <div class="tl" id="tl"></div>
+  <div class="yrs"><span>Aug 2024</span><span style="left:17.2%">2025</span><span style="left:58.6%">2026</span><span style="right:0">Now</span></div>
+  <ul class="lg" id="lg"></ul>
+  <div class="jobs" id="jobs"></div>
+ </div>
+</section>
+
+<section class="band sec alt" id="skills">
+ <div class="wrap">
+  <h2>What I bring</h2>
+  <p class="lede">Analysis, testing and enough development to speak the team's language and set up my own environments.</p>
+  <div class="skills" id="sk"></div>
+ </div>
+</section>
+
+<section class="band sec" id="learning">
+ <div class="wrap two">
+  <div class="edu">
+   <h2>Education</h2>
+   <ul class="list" style="margin-top:20px">
+    <li><b>Bachelor of Computer Science (Web Technology)</b><small>Oct 2021 to Feb 2025</small><p>Universiti Tun Hussein Onn Malaysia, Batu Pahat. CGPA <span class="gpa">3.80</span></p></li>
+    <li><b>Applied Science and Computer Science</b><small>Jun 2018 to Jul 2021</small><p>Polyteknik Sultan Idris Shah, Sabak Bernam. CGPA <span class="gpa">3.90</span></p></li>
+   </ul>
+   <div class="extra">
+    <div><b>Award</b>Nominated for Best of Best Final Year Project in faculty, 2024</div>
+    <div><b>Languages</b>English and Malay (fluent), Tamil (native)</div>
+   </div>
+  </div>
+  <div>
+   <h2>Certifications</h2>
+   <ul class="list" id="certs" style="margin-top:20px"></ul>
+  </div>
+ </div>
+</section>
+
+<footer class="band" id="contact">
+ <div class="wrap">
+  <h2>Have requirements that need untangling?</h2>
+  <p>I am happy to talk about BA and QA roles, process documentation and testing on enterprise systems.</p>
+  <div class="contact">
+   <div>Email <span>vyuba24@gmail.com</span></div>
+   <div>LinkedIn <a href="https://www.linkedin.com/in/yubaasini"><span>linkedin.com/in/yubaasini</span></a></div>
+  </div>
+  <div class="cta"><a class="btn p" href="mailto:vyuba24@gmail.com">Email me</a><button class="btn" id="cp" type="button">Copy email</button></div>
+  <p class="fine">References available on request.</p>
+ </div>
+</footer>
+
+<script>
+{
+const jobs=[
+ {t:"Business Analyst",p:"FoneRewards",w:"Silverlake Group",d:"Nov 2026 to present",s:27.5,e:29,now:1,b:["FoneRewards is a subscription-based loyalty platform where small businesses run their own branded rewards programmes through a merchant portal, and customers discover brands, promotions and rewards in one app. Rejoined the project on 16 November 2026.","Handle change requests (CRs) and new requirements for the app and merchant portal in an Agile team.","Convert BRDs into FSDs for each CR and new requirement.","Work with developers on how each requirement is implemented.","Verify the implemented changes and functions to confirm they are ready for production."]},
+ {t:"QA Analyst (BA Support)",p:"NEWSS 2.0",w:"Silverlake Group, Putrajaya (DOSM)",d:"Jun 2026 to Nov 2026",s:22,e:27.5,b:["Reviewed BA requirements, FSDs, swimlane flowcharts, ER tables and business rules for the NEWSS 2.0 modernisation, focused on Data Collection and E-Data Collection for the NHIS, PPI, MDT and QSS surveys.","Executed functional, integration, regression and UAT testing on end-to-end workflows, and took part in FAT and PAT for the upgraded modules.","Supported change management through user training and user readiness, validated data with SQL and tracked defects in Redmine.","Worked directly with DOSM stakeholders to clarify requirements, demonstrate fixes and support UAT."]},
+ {t:"Business Analyst and QA Analyst",p:"FoneRewards",w:"Silverlake Group, Kota Damansara",d:"Jan 2026 to Jun 2026",s:17,e:22,b:["Gathered and analysed requirements for a mobile loyalty and rewards platform, contributed to the BRD and converted it into the FSD.","Produced swimlane flowcharts, entity-relationship tables and business rules documenting workflows, data structures and system behaviour.","Acted as QA in an Agile team: functional, integration, regression and UAT testing against the FSD, with SQL data checks and Redmine defect tracking.","Designed test cases traced to FSD requirements for full coverage, and reported results, defects and release readiness."]},
+ {t:"Software QA Tester (BA Responsibilities)",p:"NCS system",w:"Silverlake Group, Damansara Heights",d:"Feb 2025 to Dec 2025",s:6,e:17,b:["Tested payment and transaction systems across releases: functional, regression, integration, exploratory, sanity and UAT.","Explored transaction flows for edge cases, failed transaction scenarios and requirement gaps, and verified backend data integrity with SQL.","Logged defects in Redmine with reproduction steps and transaction logs, and joined requirement and FSD reviews to flag ambiguities and compliance risks.","Produced swimlane flowcharts, ER tables and business rules, and prepared UAT execution summaries on progress, risks and readiness."]},
+ {t:"QA Intern / Software Tester Trainee",p:"Internship",w:"Silverlake Group, Kota Damansara",d:"Aug 2024 to Feb 2025",s:0,e:6,b:["Ran functional, regression and exploratory testing under supervision against business requirements.","Prepared test data across environments to verify integrations for levy, claims and payment processing.","Reviewed requirements and specs for missing scenarios, and documented defects with steps, screenshots and expected versus actual results.","Maintained test cases, execution records, traceability documentation and user guides."]}
+];
+const T=29;
+document.getElementById('tl').innerHTML=jobs.slice().reverse().map(j=>`<div style="width:${(j.e-j.s)/T*100}%" title="${j.p}, ${j.d}"></div>`).join('');
+document.getElementById('lg').innerHTML=jobs.slice().reverse().map(j=>`<li><i></i><b>${j.p}</b><span>${j.d}</span></li>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div><h3>${j.t}</h3><div class="where">${j.w}</div><div class="when">${j.d}</div>${j.now?'<span class="tag">Current role</span>':''}</div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const sk=[
+ ["Business analysis",["Requirement gathering","BRD and FSD authoring","BRD to FSD conversion","Swimlane flowcharts","Entity-relationship tables","Business rules","Gap analysis","Requirement traceability (RTM)"]],
+ ["Testing and QA",["Functional","Integration","Regression","Exploratory","Sanity","FAT","PAT","UAT","Payment and transaction testing","Test case design","STLC","Defect life cycle","Dev, SIT and UAT environments"]],
+ ["Data and APIs",["SQL data validation","MySQL","Postman API testing","Redmine (JIRA-style)"]],
+ ["Development",["Laravel","PHP","Node.js","XAMPP","Command-line tools","AI-assisted development"]],
+ ["Working with people",["Customer-facing stakeholders","Agile teams","Cross-functional collaboration","Change management","User training","UAT support"]],
+ ["Design",["Figma wireframing","UI/UX design","Adobe Photoshop","Adobe Illustrator","Adobe Lightroom"]]
+];
+document.getElementById('sk').innerHTML=sk.map(([h,c])=>`<div class="sk"><h3>${h}</h3><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const certs=[["Joget DX 8: Basic and Advanced Courses for App Designers","Sep 2025"],["Enterprise Java Backend Development with Spring Boot","Nov 2024"],["Front-end Web Application Development with Angular 8","Nov 2024"],["Google Data Analytics Capstone: Complete a Case Study","Jun 2024"],["Automating Real-World Tasks with Python","Apr 2024"]];
+document.getElementById('certs').innerHTML=certs.map(([n,d])=>`<li><b>${n}</b><small>${d}</small></li>`).join('');
+
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('vyuba24@gmail.com');cp.textContent='Copied'}catch(e){cp.textContent='vyuba24@gmail.com'}setTimeout(()=>cp.textContent='Copy email',2200)});
+
+/* swimlane */
+const lanes=["Stakeholder","Business analysis","Quality assurance"];
+const nodes=[
+ {l:0,c:0,a:["Raises a","business need"]},
+ {l:1,c:1,a:["Gather","requirements"]},
+ {l:1,c:2,a:["Write BRD,","convert to FSD"]},
+ {l:1,c:3,a:["Swimlanes,","ERD and rules"]},
+ {l:2,c:4,a:["Design test","cases (RTM)"]},
+ {l:2,c:5,a:["Run SIT and","regression"]},
+ {l:2,c:6,a:["Log and","retest defects"],bug:1},
+ {l:0,c:7,a:["UAT, FAT, PAT","sign-off"],end:1}
+];
+const s=document.getElementById('fs');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const v=W<600,n=8,L=3,head=v?40:150,pad=0;
+ const laneSz=v?W/L:H/L;
+ const stepSz=v?(H-head-16)/n:(W-head-16)/n;
+ const pos=k=>{const nd=nodes[k];const a=laneSz*(nd.l+.5),b=head+8+stepSz*(nd.c+.5);return v?[a,b]:[b,a]};
+ const nw=v?Math.min(laneSz-14,124):Math.min(stepSz-12,124),nh=v?Math.min(stepSz-14,46):Math.min(laneSz-34,54);
+ let g='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--coral)"/></marker></defs>';
+ lanes.forEach((t,i)=>{const o=laneSz*i;
+  g+=v?`<rect x="${o}" y="0" width="${laneSz}" height="${H}" fill="var(--t${i})"/>${i?`<line x1="${o}" y1="0" x2="${o}" y2="${H}" stroke="var(--line)"/>`:''}<text x="${o+laneSz/2}" y="26" text-anchor="middle" fill="var(--c${i})" font-size="13" font-weight="700">${t.replace('Business analysis','Analysis').replace('Quality assurance','QA')}</text>`
+      :`<rect x="0" y="${o}" width="${W}" height="${laneSz}" fill="var(--t${i})"/>${i?`<line x1="0" y1="${o}" x2="${W}" y2="${o}" stroke="var(--line)"/>`:''}<text x="18" y="${o+laneSz/2+5}" fill="var(--c${i})" font-size="14" font-weight="700">${t}</text>`});
+ g+=v?`<line x1="0" y1="${head}" x2="${W}" y2="${head}" stroke="var(--line)"/>`:`<line x1="${head}" y1="0" x2="${head}" y2="${H}" stroke="var(--line)"/>`;
+ const edge=(i,j)=>{const [x1,y1]=pos(i),[x2,y2]=pos(j);let d;
+  if(v){const ya=y1+nh/2,yb=y2-nh/2;d=x1===x2?`M${x1} ${ya}V${yb-1}`:`M${x1} ${ya}V${(ya+yb)/2}H${x2}V${yb-1}`}
+  else{const xa=x1+nw/2,xb=x2-nw/2;d=y1===y2?`M${xa} ${y1}H${xb-1}`:`M${xa} ${y1}H${(xa+xb)/2}V${y2}H${xb-1}`}
+  return `<path d="${d}" fill="none" stroke="var(--mut)" stroke-width="1.5" marker-end="url(#ar)"/>`};
+ for(let i=0;i<nodes.length-1;i++)g+=edge(i,i+1);
+ const [bx,by]=pos(6),[rx,ry]=pos(5);
+ g+=v?`<path d="M${bx+nw/2} ${by}H${bx+nw/2+5}V${ry}H${rx+nw/2+1}" fill="none" stroke="var(--coral)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ac)"/>`
+     :`<path d="M${bx} ${by+nh/2}V${by+nh/2+14}H${rx}V${ry+nh/2+1}" fill="none" stroke="var(--coral)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ac)"/><text x="${(bx+rx)/2}" y="${by+nh/2+30}" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="600">retest</text>`;
+ nodes.forEach((nd,k)=>{const [x,y]=pos(k);const r=(k===0||nd.end)?nh/2:8;
+  const st=nd.bug?'var(--coral)':`var(--c${nd.l})`;
+  g+=`<rect x="${x-nw/2}" y="${y-nh/2}" width="${nw}" height="${nh}" rx="${r}" fill="var(--bg)" stroke="${st}" stroke-width="${(k===0||nd.end||nd.bug)?2.5:1.6}"/><text x="${x}" y="${y-3}" text-anchor="middle" fill="var(--ink)" font-size="${v?12.5:13}" font-weight="600">${nd.a[0]}</text><text x="${x}" y="${y+13}" text-anchor="middle" fill="var(--mut)" font-size="${v?12.5:13}">${nd.a[1]}</text>`});
+ s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
