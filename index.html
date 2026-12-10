@@ -18,7 +18,7 @@
 :root{color-scheme:light dark;--hb:light-dark(#0f2a4a,#0b1d33);--c0:light-dark(#2563c9,#7fb0ff);--c1:light-dark(#11845b,#5fd3a4);--c2:light-dark(#d9482f,#ff8a73);--c3:light-dark(#b7791f,#f2c46b);--c4:light-dark(#6b4fc4,#b4a2ff);--t0:light-dark(#eaf2ff,#14213a);--t1:light-dark(#e6f6ee,#122c22);--t2:light-dark(#fff0eb,#341a14);--t3:light-dark(#fff6e3,#2f2512);--t4:light-dark(#f1edff,#211b38);--bg:light-dark(#ffffff,#0f131a);--ink:light-dark(#131722,#eceff4);--mut:light-dark(#5a6372,#a3adbd);--line:light-dark(#e2e7ef,#283041);--acc:light-dark(#1d4ed8,#8ab4ff);--soft:light-dark(#f4f7fb,#161b24);--coral:light-dark(#d9482f,#ff8a73)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth;scroll-padding-top:64px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;font-weight:700}
 a{color:inherit}
@@ -94,8 +94,13 @@ footer .btn{background:transparent;color:#fff;border-color:#ffffff66}footer .btn
 /* nav links row */
 .nl{display:flex;gap:4px 22px;overflow-x:auto;scrollbar-width:none}.nl::-webkit-scrollbar{display:none}.nl a{white-space:nowrap;flex:none}
 /* reveal on scroll (only hides when JS confirmed running) */
-.anim .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.anim .rv{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--sd,0s)}
+.anim .rv.up{transform:translateY(-40px) scale(.98)}
+.anim .rv.sl{transform:translateX(-48px)}.anim .rv.sr{transform:translateX(48px)}
 .anim .rv.in{opacity:1;transform:none}
+.anim .cs.rv.in:hover{transform:translateY(-4px);transition-delay:0s}
+#pg{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#7fb0ff,#5fd3a4,#ff8a73);z-index:10;pointer-events:none}
+.hero .top{will-change:transform,opacity}
 /* swimlane motion */
 .anim #fs .e{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:drw .5s ease forwards;animation-delay:var(--d)}
 .anim #fs.done .e,.anim #fs.done .nd{animation:none;opacity:1;stroke-dashoffset:0}
@@ -163,10 +168,11 @@ footer .btn{background:transparent;color:#fff;border-color:#ffffff66}footer .btn
 .sev{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--t2);color:var(--c2)}
 @media(max-width:900px){.pane{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mx table{min-width:0;font-size:13px}.mx th,.mx td{padding:8px 4px}.mx tbody th{white-space:normal;padding-left:10px}.mx thead th b{font-size:11.5px}.lc .h{display:none}.lc .v{display:block;max-width:340px;margin:0 auto}.bug .row{grid-template-columns:minmax(0,1fr)}.nl{width:100%;gap:18px}html{scroll-padding-top:96px}}
-@media(prefers-reduced-motion:reduce){.anim .rv{opacity:1;transform:none;transition:none}.anim #fs .e,.anim #fs .nd{animation:none;opacity:1;stroke-dashoffset:0}.mx td i{transform:scale(1)!important;transition:none}.mx td.bar span{transition:none}.cs{transition:none}}
+@media(prefers-reduced-motion:reduce){.anim .rv,.anim .rv.up,.anim .rv.sl,.anim .rv.sr{opacity:1;transform:none;transition:none}.anim #fs .e,.anim #fs .nd{animation:none;opacity:1;stroke-dashoffset:0}.mx td i{transform:scale(1)!important;transition:none}.mx td.bar span{transition:none}.cs{transition:none}}
 </style>
 </head>
 <body>
+<div id="pg" aria-hidden="true"></div>
 <nav aria-label="Sections"><b>Yubaasini V.</b><div class="nl"><a href="#cases">Case files</a><a href="#work">Experience</a><a href="#matrix">Coverage</a><a href="#toolkit">Toolkit</a><a href="#skills">Skills</a><a href="#learning">Education</a><a class="k" href="#contact">Contact</a></div></nav>
 
 <header class="hero band">
@@ -463,9 +469,18 @@ sel(tabs[0]);
 const grow=el=>{if(el.id==='mx'){el.classList.add('in');el.querySelectorAll('.bar span').forEach(b=>b.style.width=b.dataset.w+'%')}};
 const figs=[...document.querySelectorAll('.figs b')];
 const count=()=>figs.forEach(b=>{const m=b.textContent.match(/^([\d.]+)(.*)$/);if(!m||rm)return;const end=+m[1],dp=(m[1].split('.')[1]||'').length,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-k,3);b.textContent=(end*e).toFixed(dp)+m[2];if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+/* extra reveal targets, alternating slide directions and staggered siblings */
+document.querySelectorAll('.job,.sk,.cs,#learning .list li,.extra>div,.tl,.lg,.yrs,.fig,.cap,.pane,#contact .wrap>*').forEach(e=>e.classList.add('rv'));
+document.querySelectorAll('.job').forEach((e,i)=>e.classList.add(i%2?'sr':'sl'));
+document.querySelectorAll('.cases,.skills,#learning .list,.extra').forEach(p=>[...p.children].forEach((c,i)=>c.style.setProperty('--sd',(i%6)*.09+'s')));
 const rv=[...document.querySelectorAll('.rv')];
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');grow(e.target);io.unobserve(e.target)}}),{threshold:.12});rv.forEach(el=>io.observe(el))}
+const unGrow=el=>{if(el.id==='mx')el.classList.remove('in')};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const t=e.target;if(e.isIntersecting){t.classList.add('in');t.classList.remove('up');grow(t)}else{t.classList.remove('in');unGrow(t);t.classList.toggle('up',e.boundingClientRect.top<0)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});rv.forEach(el=>io.observe(el))}
 else rv.forEach(el=>{el.classList.add('in');grow(el)});
+/* scroll progress bar + gentle hero parallax */
+const pg=document.getElementById('pg'),ht=document.querySelector('.hero .top');let tk=0;
+const onScroll=()=>{tk=0;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;pg.style.transform=`scaleX(${h>0?y/h:0})`;if(!rm&&y<innerHeight){ht.style.transform=`translateY(${y*.25}px)`;ht.style.opacity=Math.max(0,1-y/(innerHeight*.7))}};
+addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 count();
 window.__ok=1;
 }
