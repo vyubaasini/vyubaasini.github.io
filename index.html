@@ -60,9 +60,9 @@ nav a:hover{color:#fff}
 .fig>svg{display:block;width:100%;height:100%}
 .fig text,.lc text{font-family:Inter,system-ui,sans-serif}
 .cap{font-size:14px;line-height:20px;color:#c3d4ec;margin:12px 0 0}
-.anim #fs:not(.done) .e{stroke-dasharray:1;stroke-dashoffset:1;animation:drw .3s var(--ease) forwards;animation-delay:var(--d)}
+.anim #fs:not(.done) .e{opacity:0;stroke-dasharray:1;stroke-dashoffset:1;animation:drw .3s var(--ease) forwards;animation-delay:var(--d)}
 .anim #fs:not(.done) .nd{opacity:0;animation:pop .3s var(--ease) forwards;animation-delay:var(--d)}
-@keyframes drw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1}}
+@keyframes drw{to{stroke-dashoffset:0;opacity:1}}@keyframes pop{to{opacity:1}}
 
 /* sections */
 .sec h2{font-size:32px;line-height:40px;letter-spacing:-.01em}
@@ -162,6 +162,7 @@ footer p{color:#d6e1f0;max-width:56ch;margin:8px 0 0}
 .contact span{color:#fff;font-weight:500}
 .fine{margin-top:40px;font-size:13px;line-height:20px;color:#a9bfdc}
 
+@media(max-width:1020px){.fig{height:600px}}
 @media(max-width:900px){
  .top,.job,.pane{grid-template-columns:minmax(0,1fr)}.pane{min-height:0}
  .cases{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:20px}.cs{grid-row:auto;grid-template-rows:none}
@@ -172,7 +173,6 @@ footer p{color:#d6e1f0;max-width:56ch;margin:8px 0 0}
  html{scroll-padding-top:88px}
  nav{padding-top:12px;flex-wrap:wrap}nav b{flex-basis:100%;line-height:20px}.nl{width:100%;gap:20px}
  .two,.sk{grid-template-columns:minmax(0,1fr)}
- .fig{height:600px}
  .yrs span:first-child{display:none}.lg{flex-direction:column}
  .mx table{font-size:13px}.mx th,.mx td{padding:12px 0}.mx th:first-child{width:30%;padding-left:12px}.mx thead th{font-size:12px;line-height:16px}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:20px}.tab{white-space:nowrap;flex:none}.mx thead .sw{display:block;margin:0 auto 4px}
  .lc .h{display:none}.lc .v{display:block;max-width:340px;margin:0 auto}
@@ -421,15 +421,15 @@ const s=document.getElementById('fs');
 const draw=()=>{
  const W=s.clientWidth,H=s.clientHeight;if(!W||!H||matchMedia('print').matches)return;
  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const v=W<600,n=8,L=3,head=v?40:152,pad=0;
+ const v=matchMedia('(max-width:1020px)').matches,sm=v||W<1000,n=8,L=3,head=v?40:sm?100:152,pad=0;
  const laneSz=v?W/L:H/L;
  const stepSz=v?(H-head-16)/n:(W-head-16)/n;
  const pos=k=>{const nd=nodes[k];const a=laneSz*(nd.l+.5),b=head+8+stepSz*(nd.c+.5);return v?[a,b]:[b,a]};
- const nw=v?Math.min(laneSz-14,124):Math.min(stepSz-14,124),nh=v?Math.min(stepSz-14,46):Math.min(laneSz-34,54);
+ const nw=v?Math.min(laneSz-14,124):Math.min(stepSz-(sm?10:14),124),nh=v?Math.min(stepSz-14,46):Math.min(laneSz-34,54);
  let g='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--coral)"/></marker></defs>';
  lanes.forEach((t,i)=>{const o=laneSz*i;
   g+=v?`<rect x="${o}" y="0" width="${laneSz}" height="${H}" fill="var(--t${i})"/>${i?`<line x1="${o}" y1="0" x2="${o}" y2="${H}" stroke="var(--line)"/>`:''}<text x="${o+laneSz/2}" y="26" text-anchor="middle" fill="var(--c${i})" font-size="13" font-weight="600">${t.replace('Business analysis','Analysis').replace('Quality assurance','QA')}</text>`
-      :`<rect x="0" y="${o}" width="${W}" height="${laneSz}" fill="var(--t${i})"/>${i?`<line x1="0" y1="${o}" x2="${W}" y2="${o}" stroke="var(--line)"/>`:''}<text x="18" y="${o+laneSz/2+5}" fill="var(--c${i})" font-size="14" font-weight="600">${t}</text>`});
+      :`<rect x="0" y="${o}" width="${W}" height="${laneSz}" fill="var(--t${i})"/>${i?`<line x1="0" y1="${o}" x2="${W}" y2="${o}" stroke="var(--line)"/>`:''}<text x="${sm?10:18}" y="${o+laneSz/2+5}" fill="var(--c${i})" font-size="14" font-weight="600">${sm?t.replace('Business analysis','Analysis').replace('Quality assurance','QA'):t}</text>`});
  g+=v?`<line x1="0" y1="${head}" x2="${W}" y2="${head}" stroke="var(--line)"/>`:`<line x1="${head}" y1="0" x2="${head}" y2="${H}" stroke="var(--line)"/>`;
  const edge=(i,j)=>{const [x1,y1]=pos(i),[x2,y2]=pos(j);let d;
   if(v){const ya=y1+nh/2,yb=y2-nh/2;d=x1===x2?`M${x1} ${ya}V${yb-1}`:`M${x1} ${ya}V${(ya+yb)/2}H${x2}V${yb-1}`}
