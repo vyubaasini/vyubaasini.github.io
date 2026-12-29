@@ -36,7 +36,7 @@ nav :focus-visible,.hero :focus-visible,footer :focus-visible{outline-color:#fff
 
 /* nav, on the same left edge as the content */
 nav{position:sticky;top:0;z-index:5;background:var(--hb);color:#fff;border-bottom:1px solid #ffffff1f;display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;min-height:56px;padding:0 max(5vw,16px,(100% - 1080px)/2)}
-nav b{margin-right:auto;font-size:16px}
+nav{flex-wrap:nowrap}nav b{margin-right:auto;font-size:16px;white-space:nowrap;flex:none}
 nav a{text-decoration:none;font-size:14px;line-height:20px;color:#c3d4ec;padding:12px 0;transition:color .15s var(--ease)}
 nav a:hover{color:#fff}
 .nl{display:flex;gap:0 24px;overflow-x:auto;scrollbar-width:none}.nl::-webkit-scrollbar{display:none}.nl a{white-space:nowrap;flex:none}
@@ -170,7 +170,7 @@ footer p{color:#d6e1f0;max-width:56ch;margin:8px 0 0}
 @media(max-width:600px){
  .band{padding-block:56px}.hero{padding-block:40px 48px}
  html{scroll-padding-top:88px}
- nav{padding-top:12px}nav b{flex-basis:100%;line-height:20px}.nl{width:100%;gap:20px}
+ nav{padding-top:12px;flex-wrap:wrap}nav b{flex-basis:100%;line-height:20px}.nl{width:100%;gap:20px}
  .two,.sk{grid-template-columns:minmax(0,1fr)}
  .fig{height:600px}
  .yrs span:first-child{display:none}.lg{flex-direction:column}
@@ -199,7 +199,7 @@ footer p{color:#d6e1f0;max-width:56ch;margin:8px 0 0}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><b>Yubaasini V.</b><div class="nl"><a href="#cases">Case files</a><a href="#work">Experience</a><a href="#matrix">Coverage</a><a href="#toolkit">Toolkit</a><a href="#skills">Skills</a><a href="#learning">Education</a><a class="k" href="#contact">Contact</a></div></nav>
+<nav aria-label="Sections"><b>Yubaasini V.</b><div class="nl"><a href="#cases">Projects</a><a href="#work">Experience</a><a href="#matrix">Skills matrix</a><a href="#toolkit">Work samples</a><a href="#skills">Skills</a><a href="#learning">Education</a><a class="k" href="#contact">Contact</a></div></nav>
 
 <header class="hero band">
  <div class="wrap">
@@ -223,7 +223,7 @@ footer p{color:#d6e1f0;max-width:56ch;margin:8px 0 0}
 
 <section class="band sec" id="cases">
  <div class="wrap">
-  <h2>Case files</h2>
+  <h2>Projects</h2>
   <p class="lede">Three platforms, three kinds of risk: money moving between systems, a loyalty product moving fast in Agile, and national survey data moving to a new platform. The marks on each card show which stages of delivery I owned.</p>
   <div class="cases" id="cases-list"></div>
   <div class="key" id="key-cases"></div>
@@ -243,7 +243,7 @@ footer p{color:#d6e1f0;max-width:56ch;margin:8px 0 0}
 
 <section class="band sec" id="matrix">
  <div class="wrap">
-  <h2>Coverage matrix</h2>
+  <h2>Skills matrix</h2>
   <p class="lede">Which skills I used on which project</p>
   <div class="mx" id="mx"></div>
   <div class="key" id="key-mx"></div>
@@ -252,9 +252,9 @@ footer p{color:#d6e1f0;max-width:56ch;margin:8px 0 0}
 
 <section class="band sec" id="toolkit">
  <div class="wrap">
-  <h2>Inside the toolkit</h2>
+  <h2>Work samples</h2>
   <p class="lede">What the day-to-day technical work actually looks like. Pick a tab.</p>
-  <div class="tabs" role="tablist" aria-label="Toolkit">
+  <div class="tabs" role="tablist" aria-label="Work samples">
    <button class="tab" role="tab" id="t-lc" aria-controls="p-lc" aria-selected="true">Defect life cycle</button>
    <button class="tab" role="tab" id="t-rtm" aria-controls="p-rtm" aria-selected="false">Traceability</button>
    <button class="tab" role="tab" id="t-sql" aria-controls="p-sql" aria-selected="false">SQL validation</button>
